@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-foreground selection:bg-accent-primary/30;
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    cursor: crosshair;
+  }
+}
+
+@layer components {
+  .spatial-card {
+    @apply bg-glass backdrop-blur-xl border border-glass-border rounded-3xl overflow-hidden transition-all duration-500;
+  }
+  
+  .editorial-heading {
+    @apply font-display font-black tracking-tighter uppercase leading-[0.8] text-[clamp(3rem,10vw,8rem)];
+  }
+
+  .glass-button {
+    @apply px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-full transition-all duration-300 font-display font-bold uppercase tracking-widest text-sm backdrop-blur-md;
+  }
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
